@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشروع الذكاء الاصطناعي | ريان البلوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- قسم CSS المدمج --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            scroll-behavior: smooth;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* تنسيق الهيدر */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-weight: 400;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* القسم الرئيسي - Hero */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(45deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.7)), 
+                        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            color: #94a3b8;
+        }
+
+        /* قسم المعلومات والبطاقات */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #38bdf8;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #334155;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: #f8fafc;
+        }
+
+        /* قسم الفيديو */
+        .video-section {
+            background: #0b1120;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.2);
+            border: 2px solid #334155;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* معلومات التواصل الخاصة بريان */
+        .contact-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 30px;
+            border-right: 8px solid #38bdf8;
+            text-align: right;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .contact-card h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #38bdf8;
+        }
+
+        .contact-item {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-item span {
+            color: #94a3b8;
+            margin-left: 10px;
+            font-weight: 300;
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #020617;
+            color: #475569;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* تحسين الظهور للهواتف */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            header { padding: 15px 5%; }
+            nav ul { display: none; } /* لإبقاء التصميم بسيطاً على الموبايل */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AI<span>Project</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#info">المعلومات</a></li>
+                <li><a href="#video">العرض المرئي</a></li>
+                <li><a href="#student">صاحب المشروع</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>ثورة <span>الذكاء الاصطناعي</span></h1>
+        <p>مشروع تقني يستعرض آفاق الذكاء الاصطناعي وتأثيره على مستقبل البشرية والتقنية الحديثة.</p>
+    </section>
+
+    <section id="info">
+        <h2 class="section-title">مجالات الذكاء الاصطناعي</h2>
+        <div class="cards-container">
+            <div class="card">
+                <h3>تعلّم الآلة (ML)</h3>
+                <p>هو الفرع الذي يركز على بناء أنظمة قادرة على التعلم من البيانات التاريخية لتوقع النتائج المستقبلية بدقة متناهية.</p>
+            </div>
+            <div class="card">
+                <h3>معالجة اللغات (NLP)</h3>
+                <p>تكنولوجيا تمكن الحواسب من فهم وتوليد اللغة البشرية (مثل ChatGPT)، مما يسهل التواصل بين الإنسان والآلة.</p>
+            </div>
+            <div class="card">
+                <h3>الروبوتات الذكية</h3>
+                <p>دمج الذكاء الاصطناعي في الأجسام الميكانيكية للقيام بمهام معقدة في المصانع، الجراحة، وحتى استكشاف الكواكب.</p>
+            </div>
+            <div class="card">
+                <h3>الأمن السيبراني</h3>
+                <p>استخدام الخوارزميات الذكية لاكتشاف الثغرات والهجمات الإلكترونية قبل وقوعها وحماية البيانات الحساسة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="video" class="video-section">
+        <h2 class="section-title">عرض مرئي عن الذكاء الاصطناعي</h2>
+        <div class="video-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/jJvnIxWWJK4?si=-SApGS3xNRy1XAhS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section id="student">
+        <div class="contact-card">
+            <h2>بطاقة صاحب المشروع</h2>
+            <div class="contact-item">
+                <span>الاسم الكامل:</span> <strong>ريان مطلق فالح البلوي</strong>
+            </div>
+            <div class="contact-item">
+                <span>الرقم الجامعي:</span> <strong>441004298</strong>
+            </div>
+            <div class="contact-item">
+                <span>نوع المشروع:</span> <strong>مشروع ويب (HTML/CSS)</strong>
+            </div>
+            <div class="contact-item">
+                <span>الموضوع:</span> <strong>تقنيات الذكاء الاصطناعي</strong>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 - صمم بواسطة ريان البلوي</p>
+    </footer>
+
+</body>
+</html>
